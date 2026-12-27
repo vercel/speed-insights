@@ -116,7 +116,7 @@ export function loadProps(
     sdkv: version,
   };
 
-  if (props.sampleRate) {
+  if (props.sampleRate || props.sampleRate === 0) {
     dataset.sampleRate = props.sampleRate.toString();
   }
   if (props.route) {

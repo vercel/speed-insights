@@ -128,6 +128,11 @@ describe('utils', () => {
       process.env = { ...envSave };
     });
 
+    it('distinguishes a zero sample rate from an omitted rate', () => {
+      expect(loadProps({ sampleRate: 0 }).dataset.sampleRate).toBe('0');
+      expect(loadProps({}).dataset.sampleRate).toBeUndefined();
+    });
+
     describe('script src', () => {
       it('returns debug script in development', () => {
         process.env.NODE_ENV = 'development';
